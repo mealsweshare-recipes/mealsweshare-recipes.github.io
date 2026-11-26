@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<title>Redirecting…</title>
-</head>
-<body>
-<p id="m">Redirecting…</p>
-<script id="maria-links" type="application/json">{"comforting-ground-beef-goulash":"https://mealsweshare.com/comforting-ground-beef-goulash/","creamy-ground-beef-casserole-with-cream-cheese":"https://mealsweshare.com/creamy-ground-beef-casserole-with-cream-cheese/","creamy-one-pot-beef-shells":"https://mealsweshare.com/creamy-one-pot-beef-shells/","crispy-cheesy-beef-chimichangas":"https://mealsweshare.com/crispy-cheesy-beef-chimichangas/","delicious-southern-style-dirty-rice":"https://mealsweshare.com/delicious-southern-style-dirty-rice/"}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mealsweshare.com</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script id="maria-links" type="application/json">{"comforting-ground-beef-goulash":"https://mealsweshare.com/comforting-ground-beef-goulash/","creamy-ground-beef-casserole-with-cream-cheese":"https://mealsweshare.com/creamy-ground-beef-casserole-with-cream-cheese/","creamy-one-pot-beef-shells":"https://mealsweshare.com/creamy-one-pot-beef-shells/","crispy-cheesy-beef-chimichangas":"https://mealsweshare.com/crispy-cheesy-beef-chimichangas/","delicious-southern-style-dirty-rice":"https://mealsweshare.com/delicious-southern-style-dirty-rice/","crockpot-honey-garlic-meatballs":"https://mealsweshare.com/crockpot-honey-garlic-meatballs/","crockpot-pot-roast-sliders":"https://mealsweshare.com/crockpot-pot-roast-sliders/","crockpot-sweet-potato-beef-stew":"https://mealsweshare.com/crockpot-sweet-potato-beef-stew/","delicious-crockpot-steak-bites":"https://mealsweshare.com/delicious-crockpot-steak-bites/","delicious-sweet-hawaiian-crockpot-chicken":"https://mealsweshare.com/delicious-sweet-hawaiian-crockpot-chicken/"}</script>
 <script>
 (function () {
   var links = JSON.parse(document.getElementById("maria-links").textContent);
@@ -16,7 +15,7 @@
   try { slug = decodeURIComponent(parts.shift() || ""); } catch (e) {}
   slug = slug.toLowerCase().replace(/\/+$/, "");
   var to = links[slug];
-  if (!to) { document.title = "Page not found"; document.getElementById("m").textContent = "Page not found."; return; }
+  if (!to) { document.title = "Page not found"; document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; }); return; }
   var extra = parts.filter(Boolean).join("&");
   if (extra) {
     var h = to.indexOf("#"), hash = h < 0 ? "" : to.slice(h), u = h < 0 ? to : to.slice(0, h);
@@ -25,5 +24,7 @@
   location.replace(to);
 })();
 </script>
+</head>
+<body>
 </body>
 </html>
